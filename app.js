@@ -1,4 +1,4 @@
-import { AUDIO_BASE, OWN_ID, SURAHS } from "./data.js";
+import { AUDIO_BASE, OWN_ID, SURAHS } from "./data.js?v=f046da72";
 
 const $ = id => document.getElementById(id);
 const audio = $("audio"), list = $("list"), search = $("search"), seek = $("seek"), player = $("player"), dial = $("dial"), lens = $("lens");

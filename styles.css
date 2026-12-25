@@ -250,12 +250,25 @@ ol:not(:has(.row:not([hidden]))) { display: none; }
   #dial { grid-column: 1; grid-row: 1 / span 6; position: sticky; top: 140px; margin-top: 32px; }
   .tabs { justify-content: flex-start; }
 }
+/* Téléphone couché : l'en-tête défile, le lecteur reste fixe et tient sur une ligne. */
 @media (max-height: 480px) and (max-width: 959px) {
-  header, #player { position: static; }
+  header { position: static; }
   .scrolled header::before { opacity: 0; }
-  html { scroll-padding: 16px 0; }
-  #player { margin: 12px 8px; max-width: none; }
-  body { padding-bottom: 0; }
+  html { scroll-padding: 16px 0 84px; }
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  #player { max-width: none; inset-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  #player .wrap { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+  #status { flex: 0 0 100%; padding-bottom: 4px; }
+  .head { max-width: 190px; padding-right: 0; grid-template-columns: minmax(0, 1fr) auto; }
+  #now-ar { display: none; }
+  .seek { flex: 1 1 0; min-width: 150px; }
+  .controls { flex: none; }
+  .controls .key, .controls #play { flex: none; width: 52px; }
+  [data-state="error"] #now { display: none; }
+}
+@media (max-height: 480px) and (max-width: 667px) {
+  #now-tr { display: none; }
+  .controls .key, .controls #play { width: 48px; font-size: .9375rem; }
 }
 @media (prefers-reduced-transparency: reduce) { :root { --smoke: #1d232d; } #dial { background: #252c38; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -152,9 +152,12 @@ form > svg { position: absolute; left: 13px; top: 11px; color: var(--ink-2); poi
 #lens-num { padding-top: 4px; line-height: 1; }
 
 /* Onglets */
-.tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; padding: 20px 0 12px; }
-.tabs .key { min-width: 118px; }
-#count:not(:empty) { padding: 9px 14px 6px; border-radius: 14px; background: var(--sheet); font-weight: 600; }
+.tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; padding: 14px 0 10px; }
+.tabs .tray { padding: 3px; gap: 3px; border-radius: 16px; }
+.tabs .key { position: relative; min-width: 108px; min-height: 36px; padding: 2px 12px 0; gap: 6px; border-radius: 13px; font-size: .9375rem; }
+.tabs .key svg { width: 18px; height: 18px; margin-top: -2px; }
+.tabs .key::after { content: ""; position: absolute; inset: -7px 0; }   /* zone à toucher : 48 px au moins */
+#count:not(:empty) { padding: 7px 14px 4px; border-radius: 14px; background: var(--sheet); font-weight: 600; }
 .note { padding: 14px 16px; margin: 0 0 12px; border-radius: 18px; background: var(--sheet); }
 
 /* Liste : feuille claire sans flou, pour rester fluide sur 114 lignes */

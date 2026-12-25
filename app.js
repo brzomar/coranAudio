@@ -330,6 +330,29 @@ $("now").addEventListener("click", () => {
   rows.get(current).scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 
+/* ---------- Thème ---------- */
+const THEME_KEY = "coran-audio-theme", root = document.documentElement, systemDark = matchMedia("(prefers-color-scheme: dark)");
+const systemTheme = () => systemDark.matches ? "dark" : "light";
+function setTheme(theme) {
+  const dark = theme === "dark";
+  root.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#0f0d18" : "#1a1626";
+  $("theme").querySelector("use").setAttribute("href", dark ? "#i-sun" : "#i-moon");
+  $("theme").setAttribute("aria-label", dark ? "Passer en thème clair" : "Passer en thème sombre");
+}
+setTheme(root.dataset.theme);
+$("theme").addEventListener("click", () => {
+  const theme = root.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(theme);
+  // Revenir au réglage du téléphone, c'est de nouveau le suivre.
+  try { theme === systemTheme() ? localStorage.removeItem(THEME_KEY) : localStorage.setItem(THEME_KEY, theme); } catch { /* choix valable pour cette visite */ }
+});
+systemDark.addEventListener("change", () => {
+  let choice = null;
+  try { choice = localStorage.getItem(THEME_KEY); } catch { /* pas de choix enregistré */ }
+  if (!choice) setTheme(systemTheme());
+});
+
 /* ---------- Partage ---------- */
 const shareBox = $("share-box"), shareUrl = "https://brzomar.github.io/coranAudio/";   // même adresse que assets/qr.svg
 $("share").addEventListener("click", () => shareBox.showModal());

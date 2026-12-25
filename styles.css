@@ -2,7 +2,7 @@
 @font-face { font-family: "Noto Kufi Arabic"; font-weight: 400 800; font-display: swap; src: url("assets/fonts/noto-kufi-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --veil: #0a0a1400;
   --sky: #1a1626;
   --ink: #14202e;
@@ -27,24 +27,24 @@
   --glass: blur(18px) saturate(1.5);
   --gutter: 14px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --veil: #0a0a1480;
-    --ink: #eef3fa;
-    --ink-2: #b1bed0;
-    --sheet: #111b2ce0;
-    --sheet-solid: #111b2c;
-    --sheet-edge: #ffffff2e;
-    --rule: #ffffff1f;
-    --hover: #ffffff12;
-    --smoke: #0b111cd1;
-    --smoke-deep: #060a12;
-    --key-top: #5a6880;
-    --key-low: #364258;
-    --key-ink: #ffffff;
-    --star: #ffc861;
-    --focus: #ffc861;
-  }
+/* Le thème est posé par index.html : choix de l'utilisateur, sinon réglage du téléphone. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --veil: #0a0a1480;
+  --ink: #eef3fa;
+  --ink-2: #b1bed0;
+  --sheet: #111b2ce0;
+  --sheet-solid: #111b2c;
+  --sheet-edge: #ffffff2e;
+  --rule: #ffffff1f;
+  --hover: #ffffff12;
+  --smoke: #0b111cd1;
+  --smoke-deep: #060a12;
+  --key-top: #5a6880;
+  --key-low: #364258;
+  --key-ink: #ffffff;
+  --star: #ffc861;
+  --focus: #ffc861;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
@@ -88,7 +88,8 @@ header .wrap, main { width: 100%; max-width: 680px; margin-inline: auto; padding
 header { padding: calc(4px + env(safe-area-inset-top)) 0 0; }
 h1 { padding-top: 4px; font-size: 1.125rem; font-weight: 800; line-height: 1.15; color: var(--on-scene); }
 header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-#share { flex: none; width: 48px; height: 48px; margin-right: -11px; display: grid; place-items: center; border-radius: 16px; color: var(--on-scene); --focus: var(--amber); }
+.tools { display: flex; margin-right: -11px; }
+.tools button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; color: var(--on-scene); --focus: var(--amber); }
 
 /* Partage */
 #share-box {

@@ -6,13 +6,21 @@
 <title>Coran audio, arabe et français</title>
 <meta name="description" content="Écoute les 114 sourates du Coran, en arabe suivi de la traduction française, et reprends là où tu t'étais arrêté.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1a1626" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f0d18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1a1626">
+<script>
+  // Avant l'affichage, pour éviter un éclair de l'autre thème.
+  (() => {
+    let choice = null;
+    try { choice = localStorage.getItem("coran-audio-theme"); } catch { /* réglage du téléphone */ }
+    const dark = choice ? choice === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://archive.org">
 <link rel="preload" href="assets/medine.jpg" as="image">
-<link rel="stylesheet" href="styles.css?v=7359389d">
-<script type="module" src="app.js?v=2e949e5f"></script>
+<link rel="stylesheet" href="styles.css?v=ce726aab">
+<script type="module" src="app.js?v=29c6c4da"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -23,6 +31,8 @@
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.6 5.6l1.3 1.3M17.1 17.1l1.3 1.3M5.6 18.4l1.3-1.3M17.1 6.9l1.3-1.3"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.7 6.9-3.9M8.3 13.3l6.9 3.9"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </svg>
@@ -30,7 +40,10 @@
 <header>
   <div class="wrap">
     <h1>Coran audio</h1>
-    <button id="share" type="button" aria-haspopup="dialog" aria-label="Partager l'appli"><svg class="line" aria-hidden="true"><use href="#i-share"/></svg></button>
+    <div class="tools">
+      <button id="theme" type="button"><svg class="line" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button id="share" type="button" aria-haspopup="dialog" aria-label="Partager l'appli"><svg class="line" aria-hidden="true"><use href="#i-share"/></svg></button>
+    </div>
     <form id="search-form" role="search">
       <svg class="line" aria-hidden="true"><use href="#i-search"/></svg>
       <input id="search" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"

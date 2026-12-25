@@ -141,7 +141,7 @@ function toggleFav(n) {
     if (hadFocus) $("tab-fav").focus();
   }
 }
-search.addEventListener("input", filter);
+search.addEventListener("input", () => { filter(); scrollTo(0, 0); });   // la recherche est accessible depuis toute la liste
 $("search-form").addEventListener("submit", e => { e.preventDefault(); search.blur(); });
 $("clear").addEventListener("click", () => { search.value = ""; filter(); search.focus(); });
 $("tab-all").addEventListener("click", () => setTab(false));
@@ -316,7 +316,10 @@ lens.addEventListener("pointermove", e => { if (dragging && lens.hasPointerCaptu
 lens.addEventListener("pointerup", e => { if (!dragging) return; dragging = false; jump(turn * duration()); });
 lens.addEventListener("pointercancel", () => { dragging = false; paintTime(); });
 // Tant que le cadran est visible, le nom n'est pas répété dans le lecteur.
-new IntersectionObserver(([e]) => document.body.classList.toggle("dial-seen", e.isIntersecting), { threshold: .45 }).observe(dial);
+new IntersectionObserver(([e]) => document.body.classList.toggle("dial-seen", e.isIntersecting), { threshold: .45, rootMargin: "-108px 0px 0px" }).observe(dial);   // 108 px : en-tête fixe
+const onScroll = () => document.body.classList.toggle("scrolled", scrollY > 8);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
 $("play").addEventListener("click", toggle);
 $("plate").addEventListener("click", toggle);

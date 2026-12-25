@@ -23,7 +23,7 @@
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></symbol>
-  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5M20 14v2.5M14 20h2.5M20 20v-.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.7 6.9-3.9M8.3 13.3l6.9 3.9"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </svg>
 
@@ -31,7 +31,7 @@
   <div class="wrap">
     <div class="title">
       <h1>Coran audio <span>arabe et français</span></h1>
-      <button id="share" class="key" type="button" aria-haspopup="dialog" aria-label="Partager l'application"><svg class="line" aria-hidden="true"><use href="#i-qr"/></svg><span>Partager</span></button>
+      <button id="share" type="button" aria-haspopup="dialog" aria-label="Partager l'appli"><svg class="line" aria-hidden="true"><use href="#i-share"/></svg></button>
     </div>
     <form id="search-form" role="search">
       <svg class="line" aria-hidden="true"><use href="#i-search"/></svg>
@@ -96,18 +96,12 @@
   </div>
 </section>
 <dialog id="share-box" aria-labelledby="share-title">
-  <div class="share-head">
-    <h2 id="share-title">Partager l'application</h2>
-    <button id="share-close" type="button" aria-label="Fermer"><svg class="line" aria-hidden="true"><use href="#i-close"/></svg></button>
-  </div>
-  <p>Scanne ce code avec l'appareil photo d'un téléphone.</p>
-  <img src="assets/qr.svg" width="260" height="260" loading="lazy" alt="QR code vers brzomar.github.io/coranAudio">
-  <p id="share-url">brzomar.github.io/coranAudio</p>
-  <div class="tray">
-    <button id="share-copy" class="key" type="button">Copier le lien</button>
-    <button id="share-send" class="key" type="button" hidden>Envoyer</button>
-  </div>
-  <p id="share-status" role="status"></p>
+  <img src="assets/qr.svg" width="240" height="240" loading="lazy" alt="QR code qui ouvre l'appli">
+  <h2 id="share-title">Partager l'appli</h2>
+  <p>Scanner ce code avec un téléphone</p>
+  <button id="share-send" class="key" type="button" hidden>Envoyer le lien</button>
+  <button id="share-copy" class="key" type="button" aria-live="polite">Copier le lien</button>
+  <button id="share-close" type="button">Fermer</button>
 </dialog>
 <audio id="audio" preload="metadata"></audio>
 </body>

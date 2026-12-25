@@ -20,3 +20,7 @@ Overpass et Noto Kufi Arabic, sous licence SIL Open Font License 1.1.
 ## Publier une modification
 
 Lancer `node tools/version.mjs` avant le commit : les téléphones chargent alors la nouvelle version sans mélange.
+
+## Visites
+
+Comptées sans cookies par GoatCounter : https://wodtimer.goatcounter.com/, ligne `/coranAudio/`.

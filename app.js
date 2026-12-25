@@ -1,4 +1,4 @@
-import { AUDIO_BASE, SURAHS } from "./data.js";
+import { AUDIO_BASE, OWN_ID, SURAHS } from "./data.js";
 
 const $ = id => document.getElementById(id);
 const audio = $("audio"), list = $("list"), search = $("search"), seek = $("seek"), player = $("player"), dial = $("dial"), lens = $("lens");
@@ -29,8 +29,32 @@ function persist() {
   $("storage-note").hidden = storageOk;
 }
 
+/* ---------- Collection personnelle ---------- */
+// Internet Archive publie les fichiers envoyés au fil de l'eau. On retient ceux qui sont en ligne ;
+// les autres sourates viennent de la collection publique.
+const OWN_KEY = "coran-audio-archive";
+let own = new Set(), fromOwn = false;
+function useOwn(found) {
+  own = new Set();
+  for (const [n, d] of found) if (byN.has(n) && d > 0) { own.add(n); byN.get(n).d = Math.round(d); }
+}
+try { useOwn(JSON.parse(localStorage.getItem(OWN_KEY) || "[]")); } catch { /* liste illisible : elle sera relue en ligne */ }
+async function refreshOwn() {
+  const r = await fetch(`https://archive.org/metadata/${OWN_ID}/files`, { signal: AbortSignal.timeout(20000) });
+  const found = (await r.json()).result.filter(f => /^\d{3}\.mp3$/.test(f.name)).map(f => [parseInt(f.name, 10), +f.length]);
+  useOwn(found);
+  try { localStorage.setItem(OWN_KEY, JSON.stringify(found)); } catch { /* facultatif */ }
+  SURAHS.forEach(s => paintRow(s.n));
+  // On ne change jamais de fichier pendant une écoute.
+  if (own.has(current) && !fromOwn && state === "paused" && !wanted) open(current, false);
+}
+function source(n) {
+  fromOwn = own.has(n);
+  audio.src = `${fromOwn ? `https://archive.org/download/${OWN_ID}/` : AUDIO_BASE}${pad(n, 3)}.mp3`;
+}
+
 /* ---------- Formats ---------- */
-const pad = v => String(v).padStart(2, "0");
+const pad = (v, size = 2) => String(v).padStart(size, "0");
 function clock(t) {
   t = Math.max(0, Math.floor(t || 0));
   const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60;
@@ -157,7 +181,7 @@ function open(n, play) {
   memory.last = n; persist();
   const saved = memory.pos[n] || 0;
   target = heard = saved < s.d - 3 ? saved : 0;
-  audio.src = `${AUDIO_BASE}${String(n).padStart(3, "0")}.mp3`;
+  source(n);
   if (before) paintRow(before);
   paintRow(n);
   $("now-num").textContent = n;
@@ -183,8 +207,9 @@ function start() {
   wanted = true;
   if (audio.error) { target ??= heard; audio.load(); }
   setState("loading");
+  const asked = audio.src;
   audio.play().catch(e => {
-    if (e.name === "AbortError") return;             // remplacé par une autre action
+    if (e.name === "AbortError" || audio.src !== asked) return;             // remplacé par une autre action
     if (e.name === "NotAllowedError") { wanted = false; setState("paused"); }
     else fail();
   });
@@ -199,6 +224,7 @@ function toggle() {
 function fail() {
   if (!current || state === "error") return;
   target ??= heard;
+  if (fromOwn) { own.delete(current); source(current); return start(); }   // repli sur la collection publique
   setState("error");
   remember();
 }
@@ -237,7 +263,7 @@ audio.addEventListener("pause", () => {              // casque débranché, appe
   if (state === "playing" && !audio.ended && !audio.error) { wanted = false; remember(); setState("paused"); }
 });
 audio.addEventListener("play", () => { wanted = true; });
-audio.addEventListener("error", () => { if (audio.getAttribute("src")) { if (wanted) fail(); } });
+audio.addEventListener("error", () => { if (audio.error && wanted) fail(); });
 audio.addEventListener("timeupdate", () => {
   if (target !== null || audio.readyState < 2) return;
   heard = audio.currentTime;
@@ -324,3 +350,4 @@ if ("mediaSession" in navigator) {
 SURAHS.forEach(s => paintRow(s.n));
 filter();
 open(memory.last || 1, false);
+refreshOwn().catch(() => { /* hors ligne ou Archive indisponible : la collection publique suffit */ });

@@ -1,5 +1,7 @@
 // Généré par tools/build-data.mjs
 export const AUDIO_BASE = "https://archive.org/download/Le-Coran-complet/";
+// Collection personnelle, préférée dès qu'une sourate y est disponible (voir app.js).
+export const OWN_ID = "coran-arabe-francais-114";
 export const SURAHS = [
   {"n":1,"tr":"Al-Fatiha","fr":"L'ouverture","ar":"الفاتحة","d":93},
   {"n":2,"tr":"Al-Baqara","fr":"La vache","ar":"البقرة","d":13871},

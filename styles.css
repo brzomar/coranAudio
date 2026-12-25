@@ -86,7 +86,10 @@ header .wrap, main { width: 100%; max-width: 680px; margin-inline: auto; padding
 
 /* En-tête */
 header { padding: calc(4px + env(safe-area-inset-top)) 0 0; }
-h1 { padding-top: 4px; font-size: 1.125rem; font-weight: 800; line-height: 1.15; color: var(--on-scene); }
+.brand { min-width: 0; color: var(--on-scene); }
+h1 { padding-top: 4px; font-size: 1.125rem; font-weight: 800; line-height: 1.15; }
+.brand p { font-size: .8125rem; font-weight: 500; line-height: 1.25; }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .tools { display: flex; margin-right: -11px; }
 .tools button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; color: var(--on-scene); --focus: var(--amber); }

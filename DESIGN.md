@@ -54,7 +54,7 @@ Le verre fumé porte les commandes. L'ambre indique la progression et la lecture
 Overpass pour le français, Noto Kufi Arabic pour l'arabe, de droite à gauche. Chiffres à largeur fixe. Aucun texte sous 1rem.
 
 ## Layout
-En-tête sur une seule ligne : titre court, puis deux icônes : thème (lune ou soleil, selon le thème vers lequel on passe) et partage. Le thème suit le téléphone tant que l'utilisateur n'en choisit pas un autre. Téléphone : recherche, cadran, onglets, liste, et lecteur flottant en bas. À partir de 960 px, le cadran reste fixe à gauche. Tant que le cadran est visible, le lecteur ne répète pas le nom de la sourate. Une recherche sur téléphone masque le cadran.
+En-tête sur une seule ligne : titre court avec les deux récitateurs en légende dessous, puis deux icônes : thème (lune ou soleil, selon le thème vers lequel on passe) et partage. Le thème suit le téléphone tant que l'utilisateur n'en choisit pas un autre. Téléphone : recherche, cadran, onglets, liste, et lecteur flottant en bas. À partir de 960 px, le cadran reste fixe à gauche. Tant que le cadran est visible, le lecteur ne répète pas le nom de la sourate. Une recherche sur téléphone masque le cadran.
 
 ## Elevation & Depth
 Reflet clair en haut, ombre courte dessous. Une touche levée porte une ombre ; enfoncée, son ombre passe à l'intérieur. Le flou est réservé au cadran, aux onglets et au lecteur. La liste est une feuille translucide sans flou, pour rester fluide.

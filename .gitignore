@@ -1,3 +1,11 @@
 audio/
 *.zip
 *.mp3
+
+# Clés et secrets
+apiKey*
+*.key
+.env*
+
+# Photos originales
+Photos/

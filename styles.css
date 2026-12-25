@@ -3,11 +3,11 @@
 
 :root {
   color-scheme: light dark;
-  --scene: url("assets/matin.svg");
-  --sky: #a5c3dc;
+  --veil: #0a0a1400;
+  --sky: #1a1626;
   --ink: #14202e;
   --ink-2: #43536a;
-  --on-scene: #0f1b2a;
+  --on-scene: #ffffff;
   --sheet: #f7f9fbeb;
   --sheet-edge: #ffffff;
   --rule: #14202e1f;
@@ -28,11 +28,9 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --scene: url("assets/nuit.svg");
-    --sky: #10203f;
+    --veil: #0a0a1480;
     --ink: #eef3fa;
     --ink-2: #b1bed0;
-    --on-scene: #ffffff;
     --sheet: #111b2ce0;
     --sheet-edge: #ffffff2e;
     --rule: #ffffff1f;
@@ -53,7 +51,7 @@ body {
   color: var(--ink); font: 500 1rem/1.35 Overpass, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums;
   min-height: 100dvh; padding-bottom: calc(220px + env(safe-area-inset-bottom));
 }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--scene) center bottom / cover; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(#0a0a14cc, #0a0a1400 190px), linear-gradient(var(--veil), var(--veil)), url("assets/medine.jpg") 62% 35% / cover; }
 ::selection { background: var(--amber); color: #14202e; }
 button, input { font: inherit; color: inherit; letter-spacing: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

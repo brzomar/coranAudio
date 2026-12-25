@@ -1,6 +1,6 @@
 ---
 name: Coran audio
-description: Un cadran et des touches de verre posés devant un paysage.
+description: Un cadran et des touches de verre posés devant une photo de Médine.
 colors:
   encre: "#14202e"
   encre-seconde: "#43536a"
@@ -45,7 +45,7 @@ components:
 # Design System: Coran audio
 
 ## Overview
-Des objets de verre posés devant un paysage de montagnes, au matin ou de nuit selon le thème du téléphone. Une photo de Coran en fond a été essayée puis écartée par le propriétaire. Direction demandée par le propriétaire, d'après la référence « Navigation Tabs v21 » de CodeXr UI, réinterprétée sans en reprendre le code.
+Des objets de verre posés devant une photo du propriétaire : la mosquée du Prophète à Médine, sous un ciel violet. Le thème sombre l'assombrit. Recadrée pour écarter les passants. Une photo de Coran et un paysage dessiné ont été écartés. Direction demandée par le propriétaire, d'après la référence « Navigation Tabs v21 » de CodeXr UI, réinterprétée sans en reprendre le code.
 
 ## Colors
 Le verre fumé porte les commandes. L'ambre indique la progression et la lecture ; sur la feuille claire, il devient ambre foncé pour rester lisible. Tout ce qui est actif est sombre et enfoncé.
@@ -69,4 +69,4 @@ Coins généreux, du plateau (24 px) à la touche (18 px). Le cadran et sa lenti
 
 ## Do's and Don'ts
 - À faire : cibles de 48 px au moins, texte de lecture sur la feuille ou le verre fumé.
-- À éviter : flou sur la liste, silhouettes de mosquées, dorures, touches enfoncées sans état actif.
+- À éviter : flou sur la liste, silhouettes de mosquées dessinées, dorures, touches enfoncées sans état actif.

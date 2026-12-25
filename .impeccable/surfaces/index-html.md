@@ -11,7 +11,7 @@ Mode : Operate. Public : le propriétaire et ses proches, au téléphone, le soi
 
 ## Direction contract
 THESIS: l'écoute se pilote avec un cadran et des touches de verre. Refuse la liste plate à mini-lecteur.
-OWN-WORLD: verre fumé, touches claires épaisses, lentille ivoire, ambre, paysage de montagnes au matin ou de nuit. Overpass et Noto Kufi Arabic.
+OWN-WORLD: verre fumé, touches claires épaisses, lentille ivoire, ambre, photo de Médine au ciel violet (photo du propriétaire). Overpass et Noto Kufi Arabic.
 STORY: on voit où l'on en était sur le cadran, on touche le centre pour reprendre, ou l'on cherche une autre sourate.
 FIRST VIEWPORT: titre et recherche, grand cadran centré (nom arabe, nom latin, action, temps restant, lentille numérotée), onglets en touches, début de liste, lecteur flottant avec la touche Lecture au centre.
 FORM: référence imposée par le propriétaire. seed: none (pinned) « j'aime bien ce style : https://codexrui.com/components/navigation-tabs-v21, inspire toi »

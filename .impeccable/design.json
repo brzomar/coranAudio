@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T17:27:13.652Z",
+  "title": "Design System: Coran audio",
+  "extensions": {
+    "colorMeta": {
+      "verre-fume": {
+        "role": "primary",
+        "displayName": "Verre fumé",
+        "canonical": "#1d232dcc"
+      },
+      "ambre": {
+        "role": "secondary",
+        "displayName": "Ambre",
+        "canonical": "#ffc861"
+      },
+      "feuille": {
+        "role": "neutral",
+        "displayName": "Feuille",
+        "canonical": "#f7f9fbeb"
+      }
+    },
+    "typographyMeta": {
+      "cadran-arabe": {
+        "displayName": "Cadran arabe",
+        "purpose": "Nom de la sourate au centre du cadran."
+      }
+    },
+    "shadows": [
+      {
+        "name": "touche-levee",
+        "value": "inset 0 1.5px 1px #ffffffb3, inset 0 -3px 4px #0a142233, 0 3px 5px #0a142266",
+        "purpose": "Touche au repos."
+      },
+      {
+        "name": "touche-enfoncee",
+        "value": "inset 0 4px 9px #000000b3, inset 0 -1px 1px #ffffff40",
+        "purpose": "Touche active."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ressort",
+        "value": "cubic-bezier(.3, 1.7, .5, 1)",
+        "purpose": "Remontée d’une touche, 320 ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "large",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Touche",
+      "kind": "button",
+      "refersTo": "touche",
+      "description": "Commande au repos.",
+      "html": "<button class=\"ds-key\">Favoris</button>",
+      "css": ".ds-key{min-height:52px;padding:0 18px;border:0;border-radius:18px;color:#14202e;font:700 16px Overpass,sans-serif;background:linear-gradient(#fff,#d9e0e8);box-shadow:inset 0 1.5px 1px #ffffffb3,inset 0 -3px 4px #0a142233,0 3px 5px #0a142266}"
+    },
+    {
+      "name": "Touche enfoncée",
+      "kind": "button",
+      "refersTo": "touche-enfoncee",
+      "description": "Commande active.",
+      "html": "<button class=\"ds-key-down\">Toutes</button>",
+      "css": ".ds-key-down{min-height:52px;padding:0 18px;border:0;border-radius:18px;color:#fff;font:700 16px Overpass,sans-serif;background:#141922;box-shadow:inset 0 4px 9px #000000b3,inset 0 -1px 1px #ffffff40}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cadran et touches de verre",
+    "overview": "Des objets de verre posés devant un paysage, de jour ou de nuit.",
+    "keyCharacteristics": [
+      "Verre fumé",
+      "Touches enfoncées",
+      "Cadran à lentille"
+    ],
+    "rules": [
+      {
+        "name": "L’actif est enfoncé",
+        "body": "Un état actif est toujours sombre et en creux.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Cibles de 48 px au moins"
+    ],
+    "donts": [
+      "Flou sur la liste"
+    ]
+  }
+}

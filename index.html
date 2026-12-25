@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coran audio, arabe et français</title>
+<meta name="description" content="Écoute les 114 sourates du Coran, en arabe suivi de la traduction française, et reprends là où tu t'étais arrêté.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5f8fbd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060b1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://archive.org">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5h2.6v14H5zM19.5 5v14L9 12z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M16.4 5H19v14h-2.6zM4.5 5 15 12 4.5 19z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20.5 20.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <h1>Coran audio <span>arabe et français</span></h1>
+    <form id="search-form" role="search">
+      <svg class="line" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="search" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+        aria-label="Chercher une sourate" placeholder="Nom ou numéro de sourate">
+      <button id="clear" type="button" aria-label="Effacer la recherche" hidden><svg class="line" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <div id="dial">
+    <svg class="ring" viewBox="0 0 280 280" aria-hidden="true">
+      <circle class="ticks" cx="140" cy="140" r="126" pathLength="240"/>
+      <circle class="arc" cx="140" cy="140" r="112" pathLength="1"/>
+    </svg>
+    <button id="plate" type="button">
+      <span id="plate-ar" class="ar" lang="ar" dir="rtl"></span>
+      <span id="plate-tr"></span>
+      <span id="plate-verb"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></span>
+      <span id="plate-left"></span>
+    </button>
+    <span id="lens" aria-hidden="true"><span id="lens-num"></span></span>
+  </div>
+  <div class="tabs">
+    <div class="tray" role="group" aria-label="Sourates affichées">
+      <button id="tab-all" class="key" type="button" aria-pressed="true"><svg class="line" aria-hidden="true"><use href="#i-list"/></svg>Toutes</button>
+      <button id="tab-fav" class="key" type="button" aria-pressed="false"><svg class="line" aria-hidden="true"><use href="#i-star"/></svg>Favoris</button>
+    </div>
+    <span id="count" role="status"></span>
+  </div>
+  <p id="storage-note" class="note" hidden>Ton navigateur bloque l'enregistrement : la reprise et les favoris seront perdus à la fermeture.</p>
+  <ol id="list" aria-label="Sourates"></ol>
+  <div id="empty" hidden>
+    <h2 id="empty-title"></h2>
+    <p id="empty-text"></p>
+    <button id="show-all" class="key" type="button"></button>
+  </div>
+  <noscript><p class="note">Active JavaScript pour utiliser le lecteur.</p></noscript>
+</main>
+
+<section id="player" aria-label="Lecteur">
+  <div class="wrap">
+    <p id="status" role="status"></p>
+    <div class="head">
+      <button id="now" type="button" title="Retrouver dans la liste"><span id="now-num" class="num"></span><span id="now-tr" class="tr"></span></button>
+      <span id="now-ar" class="ar" lang="ar" dir="rtl"></span>
+      <button id="retry" type="button" hidden>Réessayer</button>
+    </div>
+    <div class="seek">
+      <span id="elapsed">0:00</span>
+      <span class="slot"><span class="road" aria-hidden="true"><i></i></span><input id="seek" type="range" min="0" max="100" step="1" value="0" aria-label="Position dans la sourate"></span>
+      <span id="total">0:00</span>
+    </div>
+    <div class="controls tray">
+      <button id="prev" class="key" type="button" aria-label="Sourate précédente"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button id="back" class="key" type="button" aria-label="Reculer de 15 secondes">−15 s</button>
+      <button id="play" class="key" type="button" aria-label="Lire"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button id="forward" class="key" type="button" aria-label="Avancer de 15 secondes">+15 s</button>
+      <button id="next" class="key" type="button" aria-label="Sourate suivante"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+</section>
+<audio id="audio" preload="metadata"></audio>
+</body>
+</html>

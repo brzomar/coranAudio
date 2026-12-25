@@ -64,6 +64,7 @@ Coins généreux, du plateau (24 px) à la touche (18 px). Le cadran et sa lenti
 
 ## Components
 - **Onglets :** version fine, 36 px visibles et 48 px à toucher.
+- **Lecteur :** compact, environ 100 px : barre de progression de 36 px (environ 45 px à toucher) et touches de 48 px.
 - **Touche :** s'enfonce au toucher et remonte avec un léger rebond. Onglet choisi et lecture en cours : elle reste enfoncée.
 - **Cadran :** arc ambre pour la progression, lentille à tirer pour avancer, centre pour lire ou mettre en pause. Le curseur du lecteur offre la même action au clavier. Les graduations tournent pendant le chargement.
 - **Partage :** icône seule dans l'en-tête, comme sur timerClickCounter ; elle ouvre une fenêtre opaque avec QR code, Envoyer, Copier, Fermer. QR sur fond blanc (`assets/qr.svg`), dans les deux thèmes.

@@ -330,6 +330,27 @@ $("now").addEventListener("click", () => {
   rows.get(current).scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 
+/* ---------- Partage ---------- */
+const shareBox = $("share-box"), shareUrl = "https://brzomar.github.io/coranAudio/";   // même adresse que assets/qr.svg
+$("share").addEventListener("click", () => { $("share-status").textContent = ""; shareBox.showModal(); });
+$("share-close").addEventListener("click", () => shareBox.close());
+shareBox.addEventListener("click", e => {             // toucher à côté de la fenêtre la ferme
+  const b = shareBox.getBoundingClientRect();
+  if (e.target === shareBox && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) shareBox.close();
+});
+$("share-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(shareUrl); $("share-status").textContent = "Lien copié."; }
+  catch {
+    getSelection().selectAllChildren($("share-url"));
+    $("share-status").textContent = "Copie impossible ici. Le lien est sélectionné, copie-le à la main.";
+  }
+});
+$("share-send").hidden = !navigator.share;
+$("share-send").addEventListener("click", () => {
+  navigator.share({ title: "Coran audio, arabe et français", url: shareUrl })
+    .catch(e => { if (e.name !== "AbortError") $("share-status").textContent = "Envoi impossible. Copie plutôt le lien."; });
+});
+
 /* ---------- Écran verrouillé ---------- */
 function mediaInfo(s) {
   if (!("mediaSession" in navigator)) return;

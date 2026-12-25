@@ -65,6 +65,7 @@ Coins généreux, du plateau (24 px) à la touche (18 px). Le cadran et sa lenti
 ## Components
 - **Touche :** s'enfonce au toucher et remonte avec un léger rebond. Onglet choisi et lecture en cours : elle reste enfoncée.
 - **Cadran :** arc ambre pour la progression, lentille à tirer pour avancer, centre pour lire ou mettre en pause. Le curseur du lecteur offre la même action au clavier. Les graduations tournent pendant le chargement.
+- **Partage :** touche dans l'en-tête, qui ouvre une fenêtre opaque avec QR code sur fond blanc (`assets/qr.svg`), dans les deux thèmes.
 - **Ligne active :** même creux sombre qu'une touche enfoncée.
 
 ## Do's and Don'ts

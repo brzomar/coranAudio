@@ -349,6 +349,9 @@ for (const box of document.querySelectorAll("dialog")) {
   });
 }
 $("about").addEventListener("click", () => $("about-box").showModal());
+const mail = ["brz.omar", "gmail.com"].join("@");     // assemblée ici pour compliquer la tâche des robots à spam
+$("contact").href = `mailto:${mail}?subject=Coran%20audio`;
+$("contact").textContent = mail;
 
 /* ---------- Partage ---------- */
 const shareBox = $("share-box"), shareUrl = "https://brzomar.github.io/coranAudio/";   // même adresse que assets/qr.svg

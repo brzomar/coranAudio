@@ -121,7 +121,8 @@ dialog [id$="-close"] { margin-top: 4px; font-weight: 600; border-radius: 16px; 
 #about-box dt, #about-box dd { padding: 14px 0 11px; border-top: 1px solid var(--rule); }
 #about-box dt { color: var(--ink-2); }
 #about-box dd { font-weight: 700; text-align: right; }
-#about-box a { color: inherit; text-underline-offset: 3px; display: block; margin: -14px 0 -11px; padding: 14px 0 11px; }
+#about-box p strong { color: var(--ink); }
+#about-box a { overflow-wrap: anywhere; color: inherit; text-underline-offset: 3px; display: block; margin: -14px 0 -11px; padding: 14px 0 11px; }
 
 form { position: relative; flex: 0 0 100%; }
 form > svg { position: absolute; left: 13px; top: 11px; color: var(--ink-2); pointer-events: none; }
@@ -245,6 +246,7 @@ ol:not(:has(.row:not([hidden]))) { display: none; }
 @media (max-width: 359px) {
   .tools button { width: 40px; }
   .brand p { font-size: .75rem; }
+  #about-box dd { font-size: .8125rem; align-content: center; }
   .pick { grid-template-columns: 38px 1fr auto; column-gap: 6px; }
   .pick .ar { font-size: 1.125rem; }
   .controls .key { font-size: .9375rem; }

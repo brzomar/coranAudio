@@ -14,4 +14,7 @@ function stamp(file, target) {
 stamp("app.js", "data.js");        // d'abord : l'empreinte d'app.js en dépend
 stamp("index.html", "app.js");
 stamp("index.html", "styles.css");
+// Date affichée dans « À propos »
+const now = new Date(), iso = now.toLocaleDateString("sv"), text = now.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+writeFileSync(at("index.html"), read("index.html").replace(/(<time id="updated" datetime=")[^"]*(">)[^<]*/, `$1${iso}$2${text}`));
 console.log("Versions à jour.");

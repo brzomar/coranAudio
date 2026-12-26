@@ -1,4 +1,4 @@
-import { AUDIO_BASE, OWN_ID, SURAHS } from "./data.js?v=f046da72";
+import { AUDIO_BASE, BACKUP_BASE, SURAHS } from "./data.js?v=0202f279";
 
 const $ = id => document.getElementById(id);
 const audio = $("audio"), list = $("list"), search = $("search"), seek = $("seek"), player = $("player"), dial = $("dial"), lens = $("lens");
@@ -29,29 +29,13 @@ function persist() {
   $("storage-note").hidden = storageOk;
 }
 
-/* ---------- Collection personnelle ---------- */
-// Internet Archive publie les fichiers envoyés au fil de l'eau. On retient ceux qui sont en ligne ;
-// les autres sourates viennent de la collection publique.
-const OWN_KEY = "coran-audio-archive";
-let own = new Set(), fromOwn = false;
-function useOwn(found) {
-  own = new Set();
-  for (const [n, d] of found) if (byN.has(n) && d > 0) { own.add(n); byN.get(n).d = Math.round(d); }
+/* ---------- Source audio ---------- */
+let onBackup = false;
+function source(n, backup = false) {
+  onBackup = backup;
+  audio.src = `${backup ? BACKUP_BASE : AUDIO_BASE}${pad(n, 3)}.mp3`;
 }
-try { useOwn(JSON.parse(localStorage.getItem(OWN_KEY) || "[]")); } catch { /* liste illisible : elle sera relue en ligne */ }
-async function refreshOwn() {
-  const r = await fetch(`https://archive.org/metadata/${OWN_ID}/files`, { signal: AbortSignal.timeout(20000) });
-  const found = (await r.json()).result.filter(f => /^\d{3}\.mp3$/.test(f.name)).map(f => [parseInt(f.name, 10), +f.length]);
-  useOwn(found);
-  try { localStorage.setItem(OWN_KEY, JSON.stringify(found)); } catch { /* facultatif */ }
-  SURAHS.forEach(s => paintRow(s.n));
-  // On ne change jamais de fichier pendant une écoute.
-  if (own.has(current) && !fromOwn && state === "paused" && !wanted) open(current, false);
-}
-function source(n) {
-  fromOwn = own.has(n);
-  audio.src = `${fromOwn ? `https://archive.org/download/${OWN_ID}/` : AUDIO_BASE}${pad(n, 3)}.mp3`;
-}
+try { localStorage.removeItem("coran-audio-archive"); } catch { /* ancienne donnée, sans effet */ }
 
 /* ---------- Formats ---------- */
 const pad = (v, size = 2) => String(v).padStart(size, "0");
@@ -224,13 +208,13 @@ function toggle() {
 function fail() {
   if (!current || state === "error") return;
   target ??= heard;
-  if (fromOwn) { own.delete(current); source(current); return start(); }   // repli sur la collection publique
+  if (!onBackup) { source(current, true); return start(); }   // un essai sur la collection de secours
   setState("error");
   remember();
 }
 function retry() {
   target ??= heard;
-  audio.load();
+  source(current);
   start();
 }
 function jump(t) {
@@ -397,4 +381,3 @@ if ("mediaSession" in navigator) {
 SURAHS.forEach(s => paintRow(s.n));
 filter();
 open(memory.last || 1, false);
-refreshOwn().catch(() => { /* hors ligne ou Archive indisponible : la collection publique suffit */ });

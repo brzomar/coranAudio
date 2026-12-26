@@ -1,6 +1,6 @@
 // Génère data.js. Usage : node tools/build-data.mjs [identifiant Internet Archive]
 import { writeFileSync } from "node:fs";
-const id = process.argv[2] ?? "Le-Coran-complet";
+const id = process.argv[2] ?? "coran-arabe-francais-114";
 const names = `Al-Fatiha|L'ouverture
 Al-Baqara|La vache
 Al Imran|La famille d'Imran
@@ -126,8 +126,8 @@ const rows = names.map(([tr, fr], i) => {
 if (rows.length !== 114) throw Error(`${rows.length} sourates`);
 writeFileSync(new URL("../data.js", import.meta.url), `// Généré par tools/build-data.mjs
 export const AUDIO_BASE = "https://archive.org/download/${id}/";
-// Collection personnelle, préférée dès qu'une sourate y est disponible (voir app.js).
-export const OWN_ID = "coran-arabe-francais-114";
+// Collection publique du même enregistrement, utilisée si la première ne répond pas (voir app.js).
+export const BACKUP_BASE = "https://archive.org/download/Le-Coran-complet/";
 export const SURAHS = [
 ${rows.map(r => "  " + JSON.stringify(r)).join(",\n")}
 ];

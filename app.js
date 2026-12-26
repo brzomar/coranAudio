@@ -342,7 +342,7 @@ systemDark.addEventListener("change", () => {
 
 /* ---------- Partage ---------- */
 const shareBox = $("share-box"), shareUrl = "https://brzomar.github.io/coranAudio/";   // même adresse que assets/qr.svg
-$("share").addEventListener("click", () => shareBox.showModal());
+$("share").addEventListener("click", () => { $("install-help").textContent = ""; shareBox.showModal(); });
 $("share-close").addEventListener("click", () => shareBox.close());
 shareBox.addEventListener("click", e => {             // toucher à côté de la fenêtre la ferme
   const b = shareBox.getBoundingClientRect();
@@ -361,10 +361,33 @@ $("share-send").addEventListener("click", () => {
     .catch(() => { /* envoi annulé */ });
 });
 
+/* ---------- Installation sur l'écran d'accueil ---------- */
+let installPrompt = null;
+const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+$("install").hidden = installed || !apple;            // Apple n'offre pas d'installation directe : on explique le geste
+addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  installPrompt = e;
+  $("install").hidden = false;
+});
+addEventListener("appinstalled", () => { installPrompt = null; $("install").hidden = true; });
+$("install").addEventListener("click", async () => {
+  if (!installPrompt) {
+    $("install-help").textContent = "Touche le bouton Partager de ton navigateur, puis « Sur l'écran d'accueil ».";
+    $("share-close").scrollIntoView({ block: "end" });
+    return;
+  }
+  const asked = installPrompt;
+  installPrompt = null;                               // le navigateur n'accepte qu'une demande par invitation
+  $("install").hidden = true;
+  await asked.prompt();
+});
+
 /* ---------- Écran verrouillé ---------- */
 function mediaInfo(s) {
   if (!("mediaSession" in navigator)) return;
-  navigator.mediaSession.metadata = new MediaMetadata({ title: `${s.n}. ${s.tr}`, artist: s.ar, album: "Coran, arabe et français" });
+  navigator.mediaSession.metadata = new MediaMetadata({ title: `${s.n}. ${s.tr}`, artist: s.ar, album: "Coran, arabe et français", artwork: [{ src: new URL("assets/icon-512.png", document.baseURI).href, sizes: "512x512", type: "image/png" }] });
 }
 if ("mediaSession" in navigator) {
   const on = (name, fn) => { try { navigator.mediaSession.setActionHandler(name, fn); } catch { /* action non gérée */ } };

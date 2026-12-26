@@ -17,10 +17,15 @@
   })();
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Coran audio">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://archive.org">
 <link rel="preload" href="assets/medine.jpg" as="image">
-<link rel="stylesheet" href="styles.css?v=75be10e7">
-<script type="module" src="app.js?v=f8ec099e"></script>
+<link rel="stylesheet" href="styles.css?v=a714f4ac">
+<script type="module" src="app.js?v=d5d18f4b"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -115,6 +120,8 @@
   <p>Scanner ce code avec un téléphone</p>
   <button id="share-send" class="key" type="button" hidden>Envoyer le lien</button>
   <button id="share-copy" class="key" type="button" aria-live="polite">Copier le lien</button>
+  <button id="install" class="key" type="button" hidden>Installer l'appli</button>
+  <p id="install-help" role="status"></p>
   <button id="share-close" type="button">Fermer</button>
 </dialog>
 <audio id="audio" preload="metadata"></audio>

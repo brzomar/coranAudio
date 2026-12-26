@@ -340,14 +340,19 @@ systemDark.addEventListener("change", () => {
   if (!choice) setTheme(systemTheme());
 });
 
+/* ---------- Fenêtres ---------- */
+for (const box of document.querySelectorAll("dialog")) {
+  box.querySelector("[id$=-close]").addEventListener("click", () => box.close());
+  box.addEventListener("click", e => {                // toucher à côté de la fenêtre la ferme
+    const b = box.getBoundingClientRect();
+    if (e.target === box && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) box.close();
+  });
+}
+$("about").addEventListener("click", () => $("about-box").showModal());
+
 /* ---------- Partage ---------- */
 const shareBox = $("share-box"), shareUrl = "https://brzomar.github.io/coranAudio/";   // même adresse que assets/qr.svg
 $("share").addEventListener("click", () => { $("install-help").textContent = ""; shareBox.showModal(); });
-$("share-close").addEventListener("click", () => shareBox.close());
-shareBox.addEventListener("click", e => {             // toucher à côté de la fenêtre la ferme
-  const b = shareBox.getBoundingClientRect();
-  if (e.target === shareBox && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) shareBox.close();
-});
 let copyTimer = 0;
 $("share-copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(shareUrl); $("share-copy").textContent = "Lien copié"; }

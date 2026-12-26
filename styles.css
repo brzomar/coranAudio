@@ -101,20 +101,27 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 .tools { display: flex; margin-right: -11px; }
 .tools button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; color: var(--on-scene); --focus: var(--amber); }
 
-/* Partage */
-#share-box {
+/* Fenêtres : À propos et Partage */
+dialog {
   width: min(300px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; overflow: auto; border: 0; border-radius: 30px; padding: 18px 24px 10px;
   color: var(--ink); background: var(--sheet-solid); text-align: center; box-shadow: inset 0 0 0 1px var(--sheet-edge), 0 24px 60px -12px #0a1422cc;
 }
-#share-box::backdrop { background: #0a0a14b3; }
+dialog::backdrop { background: #0a0a14b3; }
 #share-box img { display: block; width: min(240px, 100%, 42dvh); height: auto; margin: 0 auto 14px; border-radius: 18px; }
-#share-box h2 { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
-#share-box p { margin: 2px 0 14px; color: var(--ink-2); }
-#share-box button { width: 100%; min-height: 48px; }
+dialog h2 { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+dialog p { margin: 2px 0 14px; color: var(--ink-2); }
+dialog button { width: 100%; min-height: 48px; }
 #share-box .key + .key { margin-top: 10px; }
 #share-box #install-help { margin: 10px 0 0; color: var(--ink); }
 #share-box #install-help:empty { margin: 0; }
-#share-close { margin-top: 4px; font-weight: 600; border-radius: 16px; }
+dialog [id$="-close"] { margin-top: 4px; font-weight: 600; border-radius: 16px; }
+#about-box { width: min(360px, calc(100vw - 24px)); }
+#about-box img { display: block; margin: 4px auto 10px; }
+#about-box dl { display: grid; grid-template-columns: auto 1fr; margin-bottom: 14px; text-align: left; border-bottom: 1px solid var(--rule); }
+#about-box dt, #about-box dd { padding: 14px 0 11px; border-top: 1px solid var(--rule); }
+#about-box dt { color: var(--ink-2); }
+#about-box dd { font-weight: 700; text-align: right; }
+#about-box a { color: inherit; text-underline-offset: 3px; display: block; margin: -14px 0 -11px; padding: 14px 0 11px; }
 
 form { position: relative; flex: 0 0 100%; }
 form > svg { position: absolute; left: 13px; top: 11px; color: var(--ink-2); pointer-events: none; }
@@ -236,6 +243,8 @@ ol:not(:has(.row:not([hidden]))) { display: none; }
   #retry:hover { background: #ffd688; }
 }
 @media (max-width: 359px) {
+  .tools button { width: 40px; }
+  .brand p { font-size: .75rem; }
   .pick { grid-template-columns: 38px 1fr auto; column-gap: 6px; }
   .pick .ar { font-size: 1.125rem; }
   .controls .key { font-size: .9375rem; }
